@@ -1,0 +1,26 @@
+# 🚨 Matriz de Severidade e Escalonamento
+
+## 1. Critérios de Classificação de Severidade
+
+| Nível | Classificação | Critérios de Impacto | Exemplos Típicos |
+| :--- | :--- | :--- | :--- |
+| **P1** | **Crítico** | Paralisação de serviços críticos, comprometimento ativo em larga escala ou vazamento confirmado de dados pessoais sensíveis/financeiros. | Ransomware ativo, exfiltração de banco de dados de clientes, comprometimento de *Domain Admin*. |
+| **P2** | **Alto** | Degradação relevante de sistemas importantes, comprometimento de conta privilegiada sem evidência de exfiltração massiva ou falha grave de controle. | Phishing bem-sucedido em conta administrativa, malware contido em servidor de aplicação. |
+| **P3** | **Médio** | Evento isolado em estação de trabalho sem propagação lateral ou tentativa bloqueada de exploração de vulnerabilidade conhecida. | Infecção isolada em endpoint de usuário comum, varredura agressiva ou tentativa de força bruta bloqueada. |
+| **P4** | **Baixo** | Evento informativo, violação leve de política sem impacto operacional ou falso positivo confirmado após triagem. | Uso de software não homologado sem risco imediato, alerta de anomalia benigna. |
+
+---
+
+## 2. SLAs de Resposta e Fluxo de Escalonamento
+
+| Severidade | Tempo Máximo de Triagem | Frequência de Atualização | Escalonamento Obrigatório |
+| :--- | :--- | :--- | :--- |
+| **P1 (Crítico)** | Até **15 minutos** | A cada **1 hora** | Incident Commander + CISO + DPO + Jurídico + Diretoria Executiva |
+| **P2 (Alto)** | Até **1 hora** | A cada **4 horas** | Incident Commander + Líder de Segurança + DPO (se houver dados pessoais) |
+| **P3 (Médio)** | Até **4 horas** | Diária | Analista CSIRT + Coordenação de Segurança |
+| **P4 (Baixo)** | Até **24 horas** | No encerramento | Analista CSIRT (registro em fila operacional) |
+
+---
+
+## 3. Gatilho Regulatório (LGPD / ANPD)
+Sempre que um incidente envolver **dados pessoais** (severidades P1 ou P2), o **DPO** deve ser acionado imediatamente para avaliar risco ou dano relevante aos titulares. Confirmado o risco relevante, inicia-se a contagem do prazo regulatório de **3 dias úteis** (Resolução CD/ANPD nº 15/2024) para comunicação formal à ANPD e aos titulares afetados.
